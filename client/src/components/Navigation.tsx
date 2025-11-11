@@ -25,7 +25,7 @@ export function Navigation() {
             </div>
             <div className="hidden sm:block">
               <div className="font-serif font-bold text-lg leading-none">RAJA Health Care</div>
-              <div className="text-xs text-muted-foreground">Neurology Clinic</div>
+              <div className="text-xs text-muted-foreground">Physiotherapy Clinic</div>
             </div>
           </div>
         </Link>

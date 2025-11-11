@@ -33,11 +33,11 @@ export function Footer() {
               </div>
               <div>
                 <div className="font-serif font-bold text-lg leading-none">RAJA Health Care</div>
-                <div className="text-xs text-muted-foreground">Neurology Clinic</div>
+                <div className="text-xs text-muted-foreground">Physiotherapy Clinic</div>
               </div>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Your Partner in Neurological Wellness. Providing exceptional, compassionate care for over 15 years.
+              Your Partner in Physiotherapy Wellness. Providing exceptional, compassionate care for over 15 years.
             </p>
           </div>
 
@@ -112,9 +112,6 @@ export function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-muted-foreground">
               © {currentYear} RAJA Health Care Clinic. All rights reserved.
-            </p>
-            <p className="text-sm text-muted-foreground">
-              Dr. Raja, M.D., D.M. (Neurology)
             </p>
           </div>
         </div>

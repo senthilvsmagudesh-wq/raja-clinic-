@@ -66,7 +66,7 @@ export default function Doctor() {
                 </h1>
                 <p className="text-2xl text-primary font-semibold">M.D., D.M. (Neurology)</p>
                 <p className="text-lg text-muted-foreground">
-                  Distinguished Neurologist | 15+ Years Experience
+                  Distinguished Specialist | 15+ Years Experience
                 </p>
               </div>
 
@@ -100,10 +100,10 @@ export default function Doctor() {
                   <h2 className="text-2xl md:text-3xl font-bold font-serif">A Message from Dr. Raja</h2>
                 </div>
                 <blockquote className="text-lg text-muted-foreground leading-relaxed italic border-l-4 border-primary/20 pl-6">
-                  "I believe in a holistic approach to neurological care, where I partner with my patients 
-                  to understand their concerns and develop a personalized treatment plan that works for them. 
-                  My goal is to not only treat the condition but also to improve the overall quality of life 
-                  for my patients. I am passionate about staying at the forefront of neurological research 
+                  "I believe in a holistic approach to physiotherapy care, where I partner with my patients
+                  to understand their concerns and develop a personalized treatment plan that works for them.
+                  My goal is to not only treat the condition but also to improve the overall quality of life
+                  for my patients. I am passionate about staying at the forefront of rehabilitation science
                   and bringing the latest advancements in treatment to my practice."
                 </blockquote>
                 <div className="pt-4">
@@ -124,16 +124,13 @@ export default function Doctor() {
 
           <div className="space-y-6 max-w-3xl mx-auto">
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Dr. Raja is a distinguished neurologist with over 15 years of experience in diagnosing 
-              and treating a wide spectrum of neurological disorders. He completed his M.D. and D.M. 
-              in Neurology from prestigious medical institutions and has since dedicated his career 
-              to providing exceptional patient care.
+              Dr. Raja has over 15 years of experience in diagnosing and treating complex conditions,
+              bringing a compassionate, patient-first approach to care.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              With extensive experience in managing complex neurological conditions, Dr. Raja brings 
-              a wealth of knowledge and expertise to every patient interaction. His commitment to 
-              continuous learning ensures that his patients benefit from the most current and effective 
-              treatment approaches available in neurology.
+              With extensive experience in managing complex conditions, Dr. Raja brings a wealth of knowledge
+              and expertise to every patient interaction. His commitment to continuous learning ensures that
+              his patients benefit from current, effective treatment approaches.
             </p>
           </div>
         </div>
@@ -212,11 +209,10 @@ export default function Doctor() {
       <section className="py-20 md:py-24 bg-gradient-to-br from-primary/5 to-accent/20">
         <div className="max-w-4xl mx-auto px-6 md:px-8 text-center space-y-8">
           <h2 className="text-3xl md:text-4xl font-bold font-serif">
-            Experience Expert Neurological Care
+            Experience Expert Physiotherapy Care
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Schedule your consultation with Dr. Raja today and take the first step towards 
-            better neurological health.
+            Schedule your consultation with Dr. Raja today and take the first step towards better mobility and health.
           </p>
           <Link href="/book-appointment" data-testid="link-doctor-cta">
             <Button size="lg" className="text-base px-8 shadow-lg">

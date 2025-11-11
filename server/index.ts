@@ -1,6 +1,10 @@
 import express, { type Request, Response, NextFunction } from "express";
+import path from "path";
+import dotenv from "dotenv";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+
+dotenv.config({ path: path.resolve(process.cwd(), ".env.local") });
 
 const app = express();
 

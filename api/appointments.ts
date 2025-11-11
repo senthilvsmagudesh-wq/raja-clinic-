@@ -8,8 +8,22 @@ export default async function handler(req, res) {
     return res.status(405).json({ success: false, error: "Method Not Allowed" });
   }
 
+  const ct = (req.headers['content-type'] || '').toString().toLowerCase();
+  if (!ct.includes('application/json')) {
+    return res.status(400).json({ success: false, error: "Invalid content type. Expected application/json" });
+  }
+
   try {
-    const parsed = appointmentSchema.parse(req.body);
+    let body = req.body;
+    if (!body || typeof body === "string") {
+      try {
+        body = body ? JSON.parse(body) : {};
+      } catch (e) {
+        return res.status(400).json({ success: false, error: "Invalid JSON body" });
+      }
+    }
+
+    const parsed = appointmentSchema.parse(body);
 
     const timeSlot = {
       morning: "Morning (9:00 AM - 12:00 PM)",
@@ -17,10 +31,15 @@ export default async function handler(req, res) {
       evening: "Evening (3:00 PM - 6:00 PM)",
     }[parsed.preferredTime];
 
+    if (!process.env.RESEND_API_KEY) {
+      console.error("Appointments API: RESEND_API_KEY is missing. Set it in .env.local for vercel dev or in Vercel project settings.");
+      return res.status(500).json({ success: false, error: "Email service not configured" });
+    }
     const resend = new Resend(process.env.RESEND_API_KEY);
+    const notifyTo = process.env.NOTIFY_TO || "info@rajahealthcare.com";
     const { data, error } = await resend.emails.send({
       from: "RAJA Health Care <onboarding@resend.dev>",
-      to: ["info@rajahealthcare.com"],
+      to: [notifyTo],
       replyTo: parsed.email,
       subject: `New Appointment Request from ${parsed.fullName}`,
       html: `
@@ -54,11 +73,13 @@ export default async function handler(req, res) {
     });
 
     if (error) {
+      console.error("Resend email send error (appointments):", error);
       return res.status(500).json({ success: false, error: "Failed to send appointment request" });
     }
 
     return res.status(200).json({ success: true, message: "Appointment request sent successfully", emailId: data?.id });
   } catch (err) {
+    console.error("Appointments API error:", err);
     if (err instanceof z.ZodError) {
       return res.status(400).json({ success: false, error: "Invalid appointment data", details: err.errors });
     }

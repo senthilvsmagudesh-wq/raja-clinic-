@@ -16,122 +16,75 @@ export default function Services() {
   const services = [
     {
       icon: Activity,
-      title: "Stroke Management",
-      description: "Comprehensive care for stroke patients, from initial diagnosis to rehabilitation.",
+      title: "Orthopedic Physiotherapy",
+      description: "Assessment and rehabilitation for musculoskeletal conditions and injuries.",
       details: [
-        "Emergency stroke assessment and treatment",
-        "Thrombolytic therapy for acute strokes",
-        "Post-stroke rehabilitation programs",
-        "Secondary stroke prevention strategies",
-        "Family counseling and support"
-      ]
-    },
-    {
-      icon: Zap,
-      title: "Epilepsy and Seizure Disorders",
-      description: "Personalized treatment plans to manage and control seizures.",
-      details: [
-        "Comprehensive epilepsy evaluation",
-        "EEG monitoring and analysis",
-        "Anti-epileptic medication management",
-        "Seizure trigger identification",
-        "Lifestyle modification guidance"
-      ]
-    },
-    {
-      icon: AlertCircle,
-      title: "Headache and Migraine Clinic",
-      description: "Advanced diagnostics and treatment for all types of headaches.",
-      details: [
-        "Detailed headache assessment",
-        "Migraine prophylaxis and treatment",
-        "Trigger identification and management",
-        "Botox therapy for chronic migraines",
-        "Stress management techniques"
-      ]
-    },
-    {
-      icon: Move,
-      title: "Movement Disorders",
-      description: "Expert care for conditions like Parkinson's disease, tremors, and dystonia.",
-      details: [
-        "Parkinson's disease management",
-        "Essential tremor treatment",
-        "Dystonia therapy",
-        "Medication optimization",
-        "Rehabilitation and physical therapy referrals"
-      ]
-    },
-    {
-      icon: Stethoscope,
-      title: "Neuromuscular Disorders",
-      description: "Diagnosis and treatment of conditions affecting the nerves and muscles.",
-      details: [
-        "EMG and nerve conduction studies",
-        "Myasthenia gravis management",
-        "Peripheral neuropathy treatment",
-        "Muscle disease evaluation",
-        "Rehabilitation planning"
+        "Low Back Pain",
+        "Neck Pain",
+        "Shoulder Pain",
+        "Knee Pain",
+        "Ankle Pain",
+        "Post-Traumatic Rehabilitation",
+        "Post-Surgical Rehabilitation",
+        "Osteoarthritis",
+        "Ergonomic advice",
+        "ACL and Other Knee Ligament Injuries"
       ]
     },
     {
       icon: Brain,
-      title: "Dementia and Memory Care",
-      description: "Compassionate care for patients with Alzheimer's disease and other forms of dementia.",
+      title: "Neurological Physiotherapy",
+      description: "Specialized therapy for disorders affecting the brain, spinal cord, and nerves.",
       details: [
-        "Memory clinic assessments",
-        "Alzheimer's disease management",
-        "Cognitive training programs",
-        "Caregiver support and education",
-        "Treatment of behavioral symptoms"
-      ]
-    },
-    {
-      icon: Moon,
-      title: "Sleep Disorders",
-      description: "Diagnosis and treatment of sleep-related neurological conditions.",
-      details: [
-        "Sleep disorder evaluation",
-        "Treatment of sleep apnea",
-        "Management of insomnia",
-        "Narcolepsy and hypersomnia care",
-        "Sleep hygiene counseling"
-      ]
-    },
-    {
-      icon: Baby,
-      title: "Pediatric Neurology",
-      description: "Specialized care for children with neurological disorders.",
-      details: [
-        "Developmental delay assessment",
-        "Childhood epilepsy management",
-        "Cerebral palsy care",
-        "Autism spectrum disorders evaluation",
-        "Parent and family support"
-      ]
-    },
-    {
-      icon: Shield,
-      title: "Neuro-Oncology",
-      description: "Treatment of tumors of the brain and spinal cord.",
-      details: [
-        "Brain tumor evaluation",
-        "Treatment planning and coordination",
-        "Management of tumor-related symptoms",
-        "Post-treatment follow-up",
-        "Palliative care support"
+        "Stroke Management",
+        "Head & Spinal Cord Injury",
+        "Spinal disc Diseases",
+        "Vertigo Management",
+        "Peripheral Nerve Injuries",
+        "Parkinsonism and Other Movement Disorders",
+        "Facial Palsy"
       ]
     },
     {
       icon: HeartPulse,
-      title: "Pain Management",
-      description: "Comprehensive approach to managing chronic neurological pain.",
+      title: "Cardiac Rehabilitation",
+      description: "Structured programs to improve cardiovascular health and recovery.",
       details: [
-        "Neuropathic pain treatment",
-        "Headache and facial pain management",
-        "Nerve block procedures",
-        "Medication management",
-        "Multimodal pain therapy"
+        "Post CABG",
+        "Post Valve Replacement",
+        "Post Heart Attack"
+      ]
+    },
+    {
+      icon: Move,
+      title: "Sports Injury Rehabilitation",
+      description: "Return to sport safely with targeted rehab for acute and chronic injuries.",
+      details: [
+        "Throwing Injuries (Shoulder & Elbow)",
+        "Ankle Injuries",
+        "Acute Muscle Strains",
+        "Ligament Sprains",
+        "Chronic Overuse Tendon Injuries",
+        "Joint Instability"
+      ]
+    },
+    {
+      icon: Shield,
+      title: "Geriatric Physiotherapy",
+      description: "Holistic care to improve function and quality of life in older adults.",
+      details: [
+        "Physiotherapy for Geriatric population to improve quality of life",
+        "Exercises, manual therapy, and therapeutic techniques",
+        "Individualized plans to regain and maintain physical abilities"
+      ]
+    },
+    {
+      icon: Baby,
+      title: "Women's Health",
+      description: "Physiotherapy care tailored for women's specific health needs.",
+      details: [
+        "Pelvic Floor Rehabilitation",
+        "Antenatal and postnatal exercise program"
       ]
     },
   ];
@@ -145,8 +98,8 @@ export default function Services() {
             Our Specialized Services
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Comprehensive neurological care tailored to your specific needs. We offer a wide range 
-            of specialized services to diagnose, treat, and manage various neurological conditions.
+            Comprehensive physiotherapy care tailored to your specific needs. Explore our specialized
+            programs designed to assess, treat, and rehabilitate a wide range of conditions.
           </p>
         </div>
       </section>
@@ -200,8 +153,8 @@ export default function Services() {
             Ready to Get Started?
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Schedule a consultation with Dr. Raja to discuss your neurological health concerns 
-            and explore the best treatment options for you.
+            Schedule a physiotherapy consultation to discuss your needs and explore the best
+            treatment options for you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/book-appointment" data-testid="link-services-book">

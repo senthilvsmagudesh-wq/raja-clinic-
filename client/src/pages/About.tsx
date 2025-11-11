@@ -43,8 +43,8 @@ export default function About() {
             About RAJA Health Care Clinic
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            A dedicated neurology center committed to providing exceptional, compassionate care 
-            for a wide range of neurological conditions.
+            A dedicated physiotherapy center committed to providing exceptional, compassionate care
+            for a wide range of rehabilitation needs.
           </p>
         </div>
       </section>
@@ -60,8 +60,8 @@ export default function About() {
                 </div>
                 <h2 className="text-2xl md:text-3xl font-semibold font-serif">Our Mission</h2>
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  To provide the highest quality neurological care with a patient-centered approach. 
-                  We believe in empowering our patients with knowledge and involving them in their 
+                  To provide the highest quality physiotherapy care with a patient-centered approach.
+                  We believe in empowering our patients with knowledge and involving them in their
                   own treatment plans.
                 </p>
               </CardContent>
@@ -74,8 +74,8 @@ export default function About() {
                 </div>
                 <h2 className="text-2xl md:text-3xl font-semibold font-serif">Our Vision</h2>
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  To be the leading neurology clinic in the region, recognized for our clinical 
-                  excellence, compassionate care, and commitment to innovation in the field of neurology.
+                  To be the leading physiotherapy clinic in the region, recognized for our clinical
+                  excellence, compassionate care, and commitment to innovation in rehabilitation.
                 </p>
               </CardContent>
             </Card>
@@ -142,7 +142,7 @@ export default function About() {
                 <div className="flex items-start gap-3">
                   <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0"></div>
                   <p className="text-base text-muted-foreground">
-                    State-of-the-art diagnostic equipment for comprehensive neurological assessments
+                    State-of-the-art equipment for comprehensive physiotherapy assessments
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
@@ -220,15 +220,15 @@ export default function About() {
             Our Patient-Centered Approach
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            At RAJA Health Care Clinic, we believe that effective neurological care requires a 
-            collaborative approach. We work closely with each patient to understand their unique 
-            needs and concerns, developing personalized treatment plans that address not just the 
+            At RAJA Health Care Clinic, we believe that effective physiotherapy care requires a
+            collaborative approach. We work closely with each patient to understand their unique
+            needs and concerns, developing personalized treatment plans that address not just the
             symptoms, but the whole person.
           </p>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Our team is dedicated to staying at the forefront of neurological research and 
-            bringing the latest advancements in treatment to our practice, ensuring our patients 
-            receive the most effective and innovative care available.
+            Our team is dedicated to staying at the forefront of rehabilitation science and bringing
+            the latest advancements in treatment to our practice, ensuring our patients receive the
+            most effective and innovative care available.
           </p>
         </div>
       </section>

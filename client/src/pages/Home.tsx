@@ -9,6 +9,9 @@ import {
   Move, 
   Brain, 
   Moon,
+  Heart,
+  Shield,
+  Baby,
   Users,
   Award,
   Clock,
@@ -27,41 +30,41 @@ export default function Home() {
   ];
 
   const services = [
-    { 
-      title: "Stroke Management", 
-      description: "Comprehensive care from diagnosis to rehabilitation",
+    {
+      title: "Orthopedic Physiotherapy",
+      description: "Low back, neck, knee, shoulder, ankle pain and post-surgical rehab",
       icon: Activity,
-      id: "stroke"
+      id: "orthopedic"
     },
-    { 
-      title: "Epilepsy & Seizure Disorders", 
-      description: "Personalized treatment plans to control seizures",
-      icon: Zap,
-      id: "epilepsy"
-    },
-    { 
-      title: "Headache & Migraine Clinic", 
-      description: "Advanced diagnostics and effective treatment",
-      icon: AlertCircle,
-      id: "headache"
-    },
-    { 
-      title: "Movement Disorders", 
-      description: "Expert care for Parkinson's, tremors, and dystonia",
-      icon: Move,
-      id: "movement"
-    },
-    { 
-      title: "Dementia & Memory Care", 
-      description: "Compassionate care for Alzheimer's and dementia",
+    {
+      title: "Neurological Physiotherapy",
+      description: "Stroke, spinal cord injury, vertigo, nerve injuries, Parkinsonism",
       icon: Brain,
-      id: "dementia"
+      id: "neuro-physio"
     },
-    { 
-      title: "Sleep Disorders", 
-      description: "Treatment for sleep-related neurological conditions",
-      icon: Moon,
-      id: "sleep"
+    {
+      title: "Cardiac Rehabilitation",
+      description: "Post CABG, valve replacement and post–heart attack recovery",
+      icon: Heart,
+      id: "cardiac"
+    },
+    {
+      title: "Sports Injury Rehab",
+      description: "Throwing injuries, ligament sprains, muscle strains, instability",
+      icon: Move,
+      id: "sports"
+    },
+    {
+      title: "Geriatric Physiotherapy",
+      description: "Holistic programs to improve function and quality of life",
+      icon: Shield,
+      id: "geriatric"
+    },
+    {
+      title: "Women's Health",
+      description: "Pelvic floor rehab, antenatal and postnatal exercise programs",
+      icon: Baby,
+      id: "womens-health"
     },
   ];
 
@@ -110,16 +113,16 @@ export default function Home() {
             <div className="space-y-8">
               <div className="space-y-4">
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold font-serif leading-tight" data-testid="text-hero-headline">
-                  Leading Neurology Care in Salem
+                  Leading Physiotherapy Care in Salem
                 </h1>
                 <p className="text-xl md:text-2xl text-muted-foreground">
-                  Your Partner in Neurological Wellness
+                  Your Partner in Physiotherapy Wellness
                 </p>
               </div>
               
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Welcome to RAJA Health Care Clinic, a dedicated neurology center in the heart of Arisipalayam, Salem. 
-                We are committed to providing exceptional, compassionate care for a wide range of neurological conditions.
+                Welcome to RAJA Health Care Clinic, a dedicated physiotherapy center in the heart of Arisipalayam, Salem.
+                We are committed to providing exceptional, compassionate care for a wide range of physiotherapy needs.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
@@ -141,7 +144,7 @@ export default function Home() {
               <div className="rounded-2xl overflow-hidden shadow-xl">
                 <img 
                   src={heroImage} 
-                  alt="Dr. Raja in modern neurology clinic" 
+                  alt="Modern physiotherapy clinic" 
                   className="w-full h-auto object-cover"
                   data-testid="img-hero"
                 />
@@ -179,7 +182,7 @@ export default function Home() {
       <section className="py-20 md:py-24">
         <div className="max-w-3xl mx-auto px-6 md:px-8 text-center space-y-6">
           <h2 className="text-3xl md:text-4xl font-bold font-serif">
-            Welcome to Excellence in Neurological Care
+            Welcome to Excellence in Physiotherapy Care
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
             Our clinic is equipped with state-of-the-art diagnostic facilities, and our expert team 
@@ -195,7 +198,7 @@ export default function Home() {
           <div className="text-center space-y-4 mb-12">
             <h2 className="text-3xl md:text-4xl font-bold font-serif">Our Specialized Services</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Comprehensive care for all your neurological needs
+              Comprehensive care for all your physiotherapy needs
             </p>
           </div>
 
@@ -369,7 +372,7 @@ export default function Home() {
             Take the First Step Towards Better Health
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Schedule your consultation today and experience compassionate, expert neurological care.
+            Schedule your consultation today and experience compassionate, expert physiotherapy care.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/book-appointment" data-testid="link-final-book">

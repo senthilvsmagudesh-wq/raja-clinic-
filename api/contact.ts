@@ -9,12 +9,31 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
-    const parsed = contactSchema.parse(req.body);
+    const ct = (req.headers['content-type'] || '').toString().toLowerCase();
+    if (!ct.includes('application/json')) {
+      return res.status(400).json({ success: false, error: "Invalid content type. Expected application/json" });
+    }
 
+    let body = req.body;
+    if (!body || typeof body === "string") {
+      try {
+        body = body ? JSON.parse(body) : {};
+      } catch (e) {
+        return res.status(400).json({ success: false, error: "Invalid JSON body" });
+      }
+    }
+
+    const parsed = contactSchema.parse(body);
+
+    if (!process.env.RESEND_API_KEY) {
+      console.error("Contact API: RESEND_API_KEY is missing. Set it in .env.local for vercel dev or in Vercel project settings.");
+      return res.status(500).json({ success: false, error: "Email service not configured" });
+    }
     const resend = new Resend(process.env.RESEND_API_KEY);
+    const notifyTo = process.env.NOTIFY_TO || "info@rajahealthcare.com";
     const { data, error } = await resend.emails.send({
       from: "RAJA Health Care <onboarding@resend.dev>",
-      to: ["info@rajahealthcare.com"],
+      to: [notifyTo],
       replyTo: parsed.email,
       subject: `Contact Form: ${parsed.subject}`,
       html: `
@@ -41,11 +60,13 @@ export default async function handler(req: any, res: any) {
     });
 
     if (error) {
+      console.error("Resend email send error (contact):", error);
       return res.status(500).json({ success: false, error: "Failed to send contact message" });
     }
 
     return res.status(200).json({ success: true, message: "Contact message sent successfully", emailId: data?.id });
   } catch (err) {
+    console.error("Contact API error:", err);
     if (err instanceof z.ZodError) {
       return res.status(400).json({ success: false, error: "Invalid contact data", details: err.errors });
     }

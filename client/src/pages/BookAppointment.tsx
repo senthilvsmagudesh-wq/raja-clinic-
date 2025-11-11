@@ -48,10 +48,11 @@ export default function BookAppointment() {
         description: "We'll contact you within 24 hours to confirm your appointment.",
       });
     },
-    onError: () => {
+    onError: (err: unknown) => {
+      const message = err instanceof Error ? err.message : "Failed to submit appointment request. Please try again or call us.";
       toast({
         title: "Error",
-        description: "Failed to submit appointment request. Please try again or call us.",
+        description: message,
         variant: "destructive",
       });
     },
@@ -73,7 +74,7 @@ export default function BookAppointment() {
             Book Your Appointment
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Schedule your consultation with Dr. Raja. Fill out the form below and our staff 
+            Schedule your physiotherapy consultation. Fill out the form below and our staff
             will get in touch with you shortly to confirm your booking.
           </p>
         </div>

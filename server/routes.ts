@@ -4,8 +4,6 @@ import { Resend } from "resend";
 import { appointmentSchema, contactSchema } from "@shared/schema";
 import { z } from "zod";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function registerRoutes(app: Express): Promise<Server> {
   // Appointment booking endpoint
   app.post("/api/appointments", async (req, res) => {
@@ -20,10 +18,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         evening: "Evening (3:00 PM - 6:00 PM)",
       }[appointmentData.preferredTime];
 
+      // Ensure email service is configured
+      if (!process.env.RESEND_API_KEY) {
+        console.error("Appointments API: RESEND_API_KEY is missing. Set it in .env.local or in deployment env vars.");
+        return res.status(500).json({ success: false, error: "Email service not configured" });
+      }
+      const resend = new Resend(process.env.RESEND_API_KEY);
+      const notifyTo = process.env.NOTIFY_TO || "info@rajahealthcare.com";
+
       // Send email using Resend
       const { data, error } = await resend.emails.send({
         from: "RAJA Health Care <onboarding@resend.dev>",
-        to: ["info@rajahealthcare.com"], // Change to actual clinic email
+        to: [notifyTo],
         replyTo: appointmentData.email,
         subject: `New Appointment Request from ${appointmentData.fullName}`,
         html: `
@@ -127,10 +133,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Validate request body
       const contactData = contactSchema.parse(req.body);
 
+      // Ensure email service is configured
+      if (!process.env.RESEND_API_KEY) {
+        console.error("Contact API: RESEND_API_KEY is missing. Set it in .env.local or in deployment env vars.");
+        return res.status(500).json({ success: false, error: "Email service not configured" });
+      }
+      const resend = new Resend(process.env.RESEND_API_KEY);
+      const notifyTo = process.env.NOTIFY_TO || "info@rajahealthcare.com";
+
       // Send email using Resend
       const { data, error } = await resend.emails.send({
         from: "RAJA Health Care <onboarding@resend.dev>",
-        to: ["info@rajahealthcare.com"], // Change to actual clinic email
+        to: [notifyTo],
         replyTo: contactData.email,
         subject: `Contact Form: ${contactData.subject}`,
         html: `
